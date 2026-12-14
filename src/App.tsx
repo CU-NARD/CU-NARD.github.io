@@ -42,53 +42,55 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-[#141619]">
-      <Navbar scholarName={profile.fullName} onOpenCv={() => setCvModalOpen(true)} />
+      <div className={`min-h-screen flex flex-col ${cvModalOpen ? 'no-print' : ''}`}>
+        <Navbar scholarName={profile.fullName} onOpenCv={() => setCvModalOpen(true)} />
 
-      <main className="flex-1">
-        <HeroSection profile={profile} />
-        <ResearchSection
-          profile={profile}
-          onJumpToPublication={handleJumpToPublication}
-        />
-        <PublicationsSection
-          highlightedPubId={highlightedPubId}
-          onClearHighlight={handleClearHighlight}
-          scholarLastName={lastName}
-        />
-        <CurriculumSection
-          profile={profile}
-          onOpenCv={() => setCvModalOpen(true)}
-        />
-        <ContactSection profile={profile} />
-      </main>
+        <main className="flex-1">
+          <HeroSection profile={profile} />
+          <ResearchSection
+            profile={profile}
+            onJumpToPublication={handleJumpToPublication}
+          />
+          <PublicationsSection
+            highlightedPubId={highlightedPubId}
+            onClearHighlight={handleClearHighlight}
+            scholarLastName={lastName}
+          />
+          <CurriculumSection
+            profile={profile}
+            onOpenCv={() => setCvModalOpen(true)}
+          />
+          <ContactSection profile={profile} />
+        </main>
 
-      <footer className="border-t border-[#E2E1DC] bg-white py-8">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#525866]">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-medium text-[#141619]">© 2026 {profile.fullName}</span>
-            <span aria-hidden="true">·</span>
-            <span>{profile.department}, {profile.institution}</span>
-            <span aria-hidden="true">·</span>
-            <span>Kolkata, India</span>
+        <footer className="border-t border-[#E2E1DC] bg-white py-8">
+          <div className="max-w-[1200px] mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#525866]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-medium text-[#141619]">© 2026 {profile.fullName}</span>
+              <span aria-hidden="true">·</span>
+              <span>{profile.department}, {profile.institution}</span>
+              <span aria-hidden="true">·</span>
+              <span>Kolkata, India</span>
+            </div>
+
+            <div className="flex items-center gap-6">
+              <button
+                type="button"
+                onClick={() => setCvModalOpen(true)}
+                className="hover:text-[#141619] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                Curriculum Vitae
+              </button>
+              <a
+                href="#top"
+                className="hover:text-[#141619] transition-colors whitespace-nowrap shrink-0"
+              >
+                Back to Top ↑
+              </a>
+            </div>
           </div>
-
-          <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={() => setCvModalOpen(true)}
-              className="hover:text-[#141619] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              Curriculum Vitae
-            </button>
-            <a
-              href="#top"
-              className="hover:text-[#141619] transition-colors whitespace-nowrap shrink-0"
-            >
-              Back to Top ↑
-            </a>
-          </div>
-        </div>
-      </footer>
+        </footer>
+      </div>
 
       <CvModal
         isOpen={cvModalOpen}
