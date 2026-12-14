@@ -43,13 +43,29 @@
 }
 
 @media print {
-  header,
-  footer,
+  @page {
+    size: A4 portrait;
+    margin: 14mm 16mm;
+  }
+
   .no-print {
     display: none !important;
   }
+
+  html,
   body {
     background: #ffffff !important;
-    color: #000000 !important;
+    color: #141619 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cv-print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
