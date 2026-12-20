@@ -39,7 +39,10 @@ export interface ResearchPillar {
   relatedPubIds: string[];
 }
 
-export type PublicationCategory = 'serverless-security' | 'distributed-systems';
+export type PublicationCategory =
+  | 'serverless-security'
+  | 'distributed-systems'
+  | 'algorithms-heuristics';
 
 export interface Publication {
   id: string;
@@ -115,9 +118,9 @@ export const SCHOLAR_METRICS: ScholarMetric[] = [
     context: 'Department of Computer Science and Engineering, University of Calcutta',
   },
   {
-    value: '5',
+    value: '6',
     label: 'Peer-Reviewed Publications',
-    context: 'Springer ISSE 2026 · ARES 2026 · IEEE JCC 2025 · Springer LNCS & LNNS',
+    context: 'Springer ISSE 2026 · ARES 2026 · IEEE JCC 2025 · ACSS 2026 · Springer LNCS & LNNS',
   },
   {
     value: '3',
@@ -247,6 +250,29 @@ export const PUBLICATIONS: Publication[] = [
       'Developed in collaboration between the University of Calcutta and Umeå University, Sweden.',
     ],
     bibtexKey: 'mitra2026hnode',
+  },
+  {
+    id: 'pub-2026-acss',
+    year: 2026,
+    entryType: 'inproceedings',
+    title:
+      'An Analysis of a Frequency-Based Heuristic Algorithm for Solving the Wordle Puzzle',
+    authors: ['Utteya Prasad Pal', 'Rishov Nag', 'Deepanjan Mitra'],
+    venue:
+      'Applied Computing for Software and Smart Systems (13th International Symposium, ACSS 2026)',
+    publisherSeries: 'Springer Nature · pp. 147–158',
+    doi: '10.1007/978-3-032-47006-5_9',
+    pages: '147–158',
+    category: 'algorithms-heuristics',
+    featured: true,
+    abstract:
+      'Wordle is a word-guessing puzzle where each attempt produces colored feedback—green, yellow, or gray—that progressively narrows the candidate space. This paper analyzes a lightweight solver built around letter-frequency statistics within a formal state-based framework covering constraint extraction, dictionary pruning, and scoring. Rather than running costly feedback-partition simulations as in entropy-based solvers, the algorithm selects each next guess by maximizing the cumulative frequency of its distinct letters among remaining plausible words. Evaluated on a 5,345-word benchmark from a 5,758-word dictionary, the heuristic averages 4.046 guesses per solved game with a 93.5% win rate within six attempts while running orders of magnitude faster per turn than entropy-based approaches.',
+    keyTakeaways: [
+      'Formulates constraint extraction, dictionary pruning, and letter-frequency scoring in a clean state-based framework.',
+      'Averages 4.046 guesses per solved game with a 93.5% success rate across a 5,345-word benchmark.',
+      'Operates orders of magnitude faster per turn than feedback-partition entropy solvers and motivates hybrid designs.',
+    ],
+    bibtexKey: 'pal2026analysis',
   },
   {
     id: 'pub-2025-jcc',
