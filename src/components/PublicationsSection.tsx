@@ -22,11 +22,13 @@ const FILTER_TABS: { id: FilterOption; label: string }[] = [
   { id: 'all', label: 'All Publications' },
   { id: 'serverless-security', label: 'Serverless & Cloud Security' },
   { id: 'distributed-systems', label: 'Distributed Systems & Ledgers' },
+  { id: 'algorithms-heuristics', label: 'Algorithms & Heuristics' },
 ];
 
 const CATEGORY_LABELS: Record<PublicationCategory, string> = {
   'serverless-security': 'Serverless & Cloud Security',
   'distributed-systems': 'Distributed Systems',
+  'algorithms-heuristics': 'Algorithms & Heuristics',
 };
 
 export function PublicationsSection({
@@ -70,6 +72,7 @@ export function PublicationsSection({
       all: PUBLICATIONS.length,
       'serverless-security': PUBLICATIONS.filter((p) => p.category === 'serverless-security').length,
       'distributed-systems': PUBLICATIONS.filter((p) => p.category === 'distributed-systems').length,
+      'algorithms-heuristics': PUBLICATIONS.filter((p) => p.category === 'algorithms-heuristics').length,
     };
   }, []);
 
